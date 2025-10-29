@@ -1,0 +1,31 @@
+services:
+  server_seq:
+    build: .
+    container_name: server_seq
+    command: ["python3", "server_sequencial.py"]
+    networks:
+      rede0168:
+        ipv4_address: 10.16.8.10
+
+  server_conc:
+    build: .
+    container_name: server_conc
+    command: ["python3", "server_concorrente.py"]
+    networks:
+      rede0168:
+        ipv4_address: 10.16.8.11
+
+  client_runner:
+    build: .
+    container_name: client_runner
+    command: ["sleep", "infinity"]
+    networks:
+      rede0168:
+        ipv4_address: 10.16.8.12
+
+networks:
+  rede0168:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.16.0.0/16

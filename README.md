@@ -1,0 +1,1 @@
+# Trabalho de Redes II - UFPI 2025\n\nPara rodar:\n1. docker compose up --build\n2. docker exec -it client_runner bash\n3. python3 test_runner.py\n
